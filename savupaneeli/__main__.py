@@ -14,6 +14,7 @@ from .asetukset import lue_asetukset, lue_avain, tallenna_asetukset, tallenna_av
 from .asiakas import SavuAsiakas
 from .nakymat import rekisteroi_nakymat
 from .paaikkuna import PaaIkkuna
+from .roskienkeruu import Roskienkeruu
 
 KUVAKE = Path(__file__).parent / "resurssit" / "sovellus.svg"
 
@@ -32,6 +33,7 @@ def main() -> int:
     app.setOrganizationName("savu")
     app.setDesktopFileName("savu-hallintapaneeli")
     app.setWindowIcon(QIcon(str(KUVAKE)))
+    Roskienkeruu(parent=app)  # GC vain pääsäikeessä, ks. roskienkeruu.py
     asetukset = lue_asetukset()
     kaytetty = kieli.aseta_kieli(asetukset.kieli)
     # Qt:n omat tekstit (tiedostodialogit, kontekstivalikot) samalla kielellä
