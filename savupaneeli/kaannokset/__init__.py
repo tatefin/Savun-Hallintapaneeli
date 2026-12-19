@@ -1,0 +1,1 @@
+"""Käännöstaulut: suomenkielinen lähdeteksti → käännös."""
