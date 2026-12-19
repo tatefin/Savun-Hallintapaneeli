@@ -1,0 +1,27 @@
+--- a/bot.js
++++ b/bot.js
+@@ -4726,6 +4726,24 @@
+   // aikana mahdollisesti ohi menneet tulokset.
+   tarkistaArvonnat(["lotto", "eurojaska"]);
+   cron.schedule("*/15 * * * *", tarkistaTmUutiset, { timezone: "Europe/Helsinki" });
++
++  // Savun hallintapaneelin rajapinta + lämpöhistorian keruu (savuapi-kytkenta.js, SAVU_API_KEY .env:ssä).
++  try {
++    const SavuApi = require("./savuapi-kytkenta.js");
++    SavuApi.kytkeSavuApi({
++      cron, env: process.env, hakemisto: path.join(__dirname, "historia"),
++      botti: {
++        haeHslPysakinLahdot, haeHslHairiot, haeSaa, haeKotiMittaukset, haeSavuLampotila, haeOsaketiedot, haeOsakeTicker,
++        haePorssisahkoData, haeHuomisenSahko, haeKuukausiSahkoVertailu, haeTiehairot, haeJunahahairot, haeMeriHairot,
++        haeAlkoTuotteet, alkoEfHinta, alkoAnnosHinta, haeLotto, haeEurojaska, haeTmUutiset, haeTilannehuone, haeThLahella,
++        haeLeffat, haeAmpparitUutiset, haeEtunimihaku, haeSukunimihaku, haeNimipaivat, haeLiputuspaiva, laskeUnipisteet,
++        haePP2Palvelin, haeOmaTMPalvelinTila,
++        ...SavuApi.rakennaKaareet({ lueJSON, lueGuildJSON, loadGuildConfig, Laskurit, client })
++      }
++    }).catch(err => console.error("[savu-api] kytkentä epäonnistui:", err.message));
++  } catch (err) {
++    console.error("[savu-api] kytkentä epäonnistui:", err.message);
++  }
+   tarkistaTmUutiset();
+   // Laskurien muistutukset; 30 s väli riittää minuutin tarkkuuteen.
+   try { migroiVanhaWowTila(); } catch (err) { console.error("WoW-laskurin tilan siirto epäonnistui:", err.message); }
